@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Text Similarity Tool</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Text Similarity & Comparison Tool</h1>
+
+        <p class="subtitle">
+            Compare two texts and discover how similar they are.
+        </p>
+
+
+        <form method="POST">
+
+            <div class="text-container">
+
+                <div class="text-box">
+
+                    <h3>Text 1</h3>
+
+                    <textarea
+                    name="text1"
+                    placeholder="Enter your first text here..."
+                    required>{{ text1 }}</textarea>
+
+                </div>
+
+
+                <div class="text-box">
+
+                    <h3>Text 2</h3>
+
+                    <textarea
+                    name="text2"
+                    placeholder="Enter your second text here..."
+                    required>{{ text2 }}</textarea>
+
+                </div>
+
+            </div>
+
+
+            <div class="buttons">
+
+                <button type="submit">
+                    Compare Texts
+                </button>
+
+                <a href="/" class="clear">
+                    Clear
+                </a>
+
+            </div>
+
+        </form>
+
+
+        {% if result is not none %}
+
+        <div class="results">
+
+            <h2>Comparison Results</h2>
+
+            <div class="score">
+
+                <h1>{{ result }}%</h1>
+
+                <p>Text Similarity Score</p>
+
+            </div>
+
+
+            <div class="word-results">
+
+                <div class="word-box">
+
+                    <h3>Common Words</h3>
+
+                    {% if common_words %}
+
+                        <p>{{ common_words | join(', ') }}</p>
+
+                    {% else %}
+
+                        <p>No common words found.</p>
+
+                    {% endif %}
+
+                </div>
+
+
+                <div class="word-box">
+
+                    <h3>Unique to Text 1</h3>
+
+                    {% if unique1 %}
+
+                        <p>{{ unique1 | join(', ') }}</p>
+
+                    {% else %}
+
+                        <p>No unique words.</p>
+
+                    {% endif %}
+
+                </div>
+
+
+                <div class="word-box">
+
+                    <h3>Unique to Text 2</h3>
+
+                    {% if unique2 %}
+
+                        <p>{{ unique2 | join(', ') }}</p>
+
+                    {% else %}
+
+                        <p>No unique words.</p>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% endif %}
+
+
+        <footer>
+
+            <p>Text Similarity Tool </p>
+
+        </footer>
+
+    </div>
+
+</body>
+
+</html>
